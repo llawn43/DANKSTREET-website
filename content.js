@@ -1,8 +1,8 @@
 /* =========================================================================
    DANK STREET — SITE CONTENT
    -------------------------------------------------------------------------
-   Canonical tour source: End of Summer Run calendar + Linktree ticket URLs.
-   Excel (DANK STREET_Tour_Info.xlsx) is regenerated to match this list.
+   Live tour source: Google Sheet CSV (tourFeedUrl). See docs/TOUR-SHEET.md.
+   tour[] / tourPast[] below are the fallback if the Sheet is unreachable.
    Other sources: Spotify / Apple Music / Beatport / 2026 media kit photos.
    ========================================================================= */
 window.DANK_STREET = {
@@ -125,9 +125,12 @@ window.DANK_STREET = {
     },
   ],
 
-  /* --- Tour (calendar + Linktree tickets; past dates auto-archive) ----
-     Optional per row: startTime / endTime as "HH:MM" (used in .ics; default 21:00–23:59).
+  /* --- Tour (Google Sheet live feed; arrays below are fallback) -------
+     Live sheet: https://docs.google.com/spreadsheets/d/1b5JLqx90sUSPHXo_3Sp-5ZIiVLYoFiJH/edit
+     Reads the Tour tab. Must be Share → Anyone with the link → Viewer (native Google Sheet, not Excel preview).
      Optional ticketsLabel overrides the empty-ticket text (else Soon upcoming / N/A past). */
+  tourFeedUrl:
+    "https://docs.google.com/spreadsheets/d/1b5JLqx90sUSPHXo_3Sp-5ZIiVLYoFiJH/gviz/tq?tqx=out:csv&sheet=Tour",
   tour: [
     {
       date: "AUG 15",
@@ -186,7 +189,18 @@ window.DANK_STREET = {
     },
   ],
 
-  /* --- Media / press gallery ----------------------------------------- */
+  /* --- Media / press gallery -----------------------------------------
+     photos[]: stills (LIVE PHOTOS + Barbary posters).
+     videos[]: max 3. Prefer YouTube (adaptive). Kit files only as
+     transcoded assets/video/*.mp4 (720p H.264, ~5–20 MB) — never raw masters.
+     {
+       title, blurb,
+       kind: "youtube" | "file" | "vimeo",
+       src: "https://www.youtube.com/watch?v=…" or "assets/video/name.mp4",
+       poster: "assets/img/photos/poster-01.jpg",  // optional
+       aspect: "16:9" | "9:16"
+     }
+     Empty until the Artist names clips or supplies YouTube URLs (DS-005). */
   media: {
     heading: "Media",
     blurb: "",

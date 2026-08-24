@@ -4,8 +4,7 @@ A self-contained, dependency-free static website for the artist **DANK STREET**
 (Philly / NYC — bass · house · garage). Styled after the immersive moodygood.com
 aesthetic with a **blues / black / purples / whites** palette.
 
-**Live content sources:** tour Excel + Linktree + Spotify + 2026 media kit videos
-under `0_Input/ArtistMarketing/DANK STREET/`. Edit `content.js` to refresh.
+**Live content sources:** Google Sheet tour feed ([docs/TOUR-SHEET.md](docs/TOUR-SHEET.md)) + Linktree + Spotify + 2026 media kit under `0_Input/ArtistMarketing/DANK STREET/`. `content.js` holds fallback tour dates until the Sheet URL is set.
 
 No build step, no frameworks. Just HTML/CSS/vanilla JS.
 
@@ -18,12 +17,20 @@ dank-street-site/
 ├── BACKLOG.md        # site review tracker — start here for open work
 ├── index.html        # shell: glass nav, hero canvas, audio elements
 ├── styles.css        # theme tokens + layout + glassmorphism + responsive
-├── content.js        # << EDIT THIS: all site content + asset paths
+├── content.js        # << EDIT THIS: all site content + asset paths + tourFeedUrl
+├── tour-workbook.xlsx # preferred Google Sheet import (validation + Lists)
+├── tour-template.csv # plain-text backup import (no validation)
 ├── robots.txt
 ├── sitemap.xml
 ├── 404.html          # path → hash fallback for GitHub Pages
+├── docs/
+│   └── TOUR-SHEET.md # how DANK STREET edits live tour dates
+├── scripts/
+│   ├── build_tour_workbook.py          # regenerate tour-workbook.xlsx
+│   └── build_hero_from_live_photos.py  # rebuild hero JPEGs from LIVE PHOTOS
 ├── js/
 │   ├── router.js     # hash routing + renders sections
+│   ├── tour-feed.js  # Google Sheet CSV → tour rows
 │   ├── slab.js       # interactive drag-to-spin hero centerpiece
 │   ├── scramble.js   # text scramble/glitch effect
 │   ├── hero.js       # photo wash (lazy-loads slides after first)
@@ -31,6 +38,7 @@ dank-street-site/
 └── assets/
     ├── img/          # logo, covers, og image, favicon, photos, social icons
     ├── audio/        # 30s release previews
+    ├── video/        # optional short web MP4s (YouTube preferred; see video/README.md)
     └── README.md     # asset filename reference
 ```
 
@@ -40,8 +48,8 @@ Everything the site shows comes from **`content.js`** (`window.DANK_STREET`):
 
 - **Identity** — `name`, `tagline`, `bio`, `billing`
 - **Music** — `tracks[]` (title, year, `cover`, `links[]`, optional `embed` iframe)
-- **Tour** — `tour[]` / `tourPast[]` (`date`, `isoDate`, city, venue, `tickets` URL)
-- **Media** — `media.photos[]` / `media.videos[]`
+- **Tour** — live Google Sheet via `tourFeedUrl` ([docs/TOUR-SHEET.md](docs/TOUR-SHEET.md)); `tour[]` / `tourPast[]` are fallback (`date`, `isoDate`, city, venue, `tickets` URL)
+- **Media** — `media.photos[]` stills; `media.videos[]` (max 3) YouTube/Vimeo embeds or short `assets/video/` files (`kind`, `src`, optional `poster` / `aspect`)
 - **Socials** — `socials[]` (label + url + `icon` path to a mark in `assets/img/social/`)
 - **Merch** — `merch.status` / `blurb` / `cta`, plus `merch.subscribeUrl` (Feature.fm / audience link)
 - **Contact** — `contact.email`, `contact.formEndpoint`, `contact.lines[]`
@@ -59,7 +67,8 @@ a real URL. Add images/audio to `assets/` (see `assets/README.md`).
 - **Ambient audio** toggle (autoplay-safe; remembers preference) + optional UI hover/click SFX.
 - Hash deep-links + continuous scroll: **Home / Music / Tour / Media / Socials / Merch / Contact** (legacy `#signup` → `#merch`).
 - Native trackpad / mouse / touch scrolling through all sections; nav pills smooth-scroll and stay in sync via IntersectionObserver.
-- Tour auto-archives past `isoDate` rows; calendar-icon `.ics` download per upcoming show; JSON-LD events.
+- Tour auto-archives past `isoDate` rows; live Google Sheet feed with `content.js` fallback; JSON-LD events.
+- **Media** stills plus optional YouTube/file players (lazy iframe, one at a time).
 - Coming-soon **Merch** page with a CTA to the Feature.fm subscribe page (`merch.subscribeUrl`).
 - Contact booking form (FormSubmit) + About/bio from `content.js`.
 - Responsive + `prefers-reduced-motion` friendly.

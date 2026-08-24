@@ -50,6 +50,9 @@
     past.sort(function (a, b) {
       return String(b.isoDate || "").localeCompare(String(a.isoDate || ""));
     });
+    upcoming.sort(function (a, b) {
+      return String(a.isoDate || "").localeCompare(String(b.isoDate || ""));
+    });
     return { upcoming: upcoming, past: past };
   }
 
@@ -68,46 +71,7 @@
     );
   }
 
-  function icsStamp(isoDate, time, fallbackHms) {
-    var t = time == null || time === "" ? fallbackHms : String(time).trim();
-    if (/^\d{1,2}:\d{2}$/.test(t)) {
-      var parts = t.split(":");
-      t = ("0" + parts[0]).slice(-2) + parts[1] + "00";
-    } else if (/^\d{4}$/.test(t)) {
-      t = t + "00";
-    } else if (!/^\d{6}$/.test(t)) {
-      t = fallbackHms;
-    }
-    return isoDate.replace(/-/g, "") + "T" + t;
-  }
-
-  function icsFor(d) {
-    if (!d.isoDate) return "";
-    var start = icsStamp(d.isoDate, d.startTime, "210000");
-    var end = icsStamp(d.isoDate, d.endTime, "235900");
-    var summary = "DANK STREET — " + (d.venue || d.city || "Show");
-    var desc = [d.city, d.venue, d.tickets].filter(Boolean).join(" | ");
-    var body =
-      "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//DANK STREET//Tour//EN\r\n" +
-      "BEGIN:VEVENT\r\nDTSTART:" +
-      start +
-      "\r\nDTEND:" +
-      end +
-      "\r\nSUMMARY:" +
-      summary.replace(/[,;\\]/g, " ") +
-      "\r\nDESCRIPTION:" +
-      desc.replace(/[,;\\]/g, " ") +
-      "\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
-    return "data:text/calendar;charset=utf-8," + encodeURIComponent(body);
-  }
-
-  var CAL_ICON =
-    '<svg class="cal-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">' +
-    '<rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>' +
-    '<path d="M3.5 10h17M8 3.2v3.6M16 3.2v3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
-    "</svg>";
-
-  function tourRows(dates, withIcs, isPast) {
+  function tourRows(dates, isPast) {
     return dates
       .map(function (d) {
         var emptyLabel = d.ticketsLabel || (isPast ? "N/A" : "Soon");
@@ -116,16 +80,6 @@
             attr(d.tickets) +
             '" target="_blank" rel="noopener">Tickets</a>'
           : '<span class="release-meta">' + esc(emptyLabel) + "</span>";
-        var ics =
-          withIcs && d.isoDate
-            ? '<a class="btn sm cal-btn" href="' +
-              attr(icsFor(d)) +
-              '" download="dank-street-' +
-              attr(d.isoDate) +
-              '.ics" aria-label="Add to calendar">' +
-              CAL_ICON +
-              "</a>"
-            : "";
         return (
           '<div class="tour-row">' +
           '<div class="tour-date">' +
@@ -138,7 +92,6 @@
           "</span></div>" +
           '<div class="tour-actions">' +
           cta +
-          ics +
           "</div>" +
           "</div>"
         );
@@ -221,22 +174,218 @@
   function renderTour() {
     var split = splitTour();
     var body = "";
-    if (split.upcoming.length) body += tourRows(split.upcoming, true, false);
+    if (split.upcoming.length) body += tourRows(split.upcoming, false);
     else body += '<div class="empty-state">No upcoming dates. Check back soon.</div>';
     if (split.past.length) {
       body +=
         '<h3 class="subhead">Recent</h3>' +
         '<div class="tour-archive">' +
-        tourRows(split.past, false, true) +
+        tourRows(split.past, true) +
         "</div>";
     }
     return wrapSection("tour", "02", "Tour", body);
   }
 
+  var PLAY_ICON =
+    '<svg class="media-play-icon" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">' +
+    '<circle cx="32" cy="32" r="30" fill="rgba(5,6,10,0.55)" stroke="currentColor" stroke-width="2"/>' +
+    '<path d="M26 18l22 14-22 14z" fill="currentColor"/>' +
+    "</svg>";
+
+  function youtubeId(raw) {
+    var s = String(raw || "").trim();
+    var m =
+      /(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(
+        s
+      ) || /^([A-Za-z0-9_-]{11})$/.exec(s);
+    return m ? m[1] : "";
+  }
+
+  function vimeoId(raw) {
+    var m = /vimeo\.com\/(?:video\/)?(\d+)/.exec(String(raw || "").trim());
+    return m ? m[1] : "";
+  }
+
+  function inferVideoKind(v) {
+    var kind = String((v && v.kind) || "")
+      .trim()
+      .toLowerCase();
+    if (kind === "youtube" || kind === "vimeo" || kind === "file") return kind;
+    var s = String((v && v.src) || "");
+    if (/youtu(\.be|be\.com)/i.test(s)) return "youtube";
+    if (/vimeo\.com/i.test(s)) return "vimeo";
+    return "file";
+  }
+
+  function isSiteVideoFile(src) {
+    return /^assets\/video\/[A-Za-z0-9._/-]+\.(mp4|m4v|webm)$/i.test(
+      String(src || "").trim()
+    );
+  }
+
+  function videoAspectClass(v) {
+    var a = String((v && v.aspect) || "16:9").replace(/\s/g, "");
+    return a === "9:16" || a === "9/16" ? "is-9x16" : "is-16x9";
+  }
+
+  function youtubePoster(v, id) {
+    if (v.poster) return v.poster;
+    return id ? "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg" : "";
+  }
+
+  function renderVideoFigure(v) {
+    var kind = inferVideoKind(v);
+    var src = String(v.src || "").trim();
+    var title = v.title || "Video";
+    var aspect = videoAspectClass(v);
+    var poster = v.poster ? attr(v.poster) : "";
+    var player = "";
+
+    if (kind === "youtube") {
+      var yid = youtubeId(src);
+      if (!yid) return "";
+      var yposter = youtubePoster(v, yid);
+      player =
+        '<div class="media-player ' +
+        aspect +
+        '" data-kind="youtube" data-id="' +
+        attr(yid) +
+        '" data-title="' +
+        attr(title) +
+        '" data-poster="' +
+        attr(yposter) +
+        '">' +
+        '<button type="button" class="media-play" aria-label="Play ' +
+        attr(title) +
+        '">' +
+        (yposter
+          ? '<img src="' + attr(yposter) + '" alt="" loading="lazy" />'
+          : "") +
+        PLAY_ICON +
+        "</button></div>";
+    } else if (kind === "vimeo") {
+      var vid = vimeoId(src);
+      if (!vid) return "";
+      player =
+        '<div class="media-player ' +
+        aspect +
+        '" data-kind="vimeo" data-id="' +
+        attr(vid) +
+        '" data-title="' +
+        attr(title) +
+        '"' +
+        (v.poster ? ' data-poster="' + poster + '"' : "") +
+        ">" +
+        '<button type="button" class="media-play" aria-label="Play ' +
+        attr(title) +
+        '">' +
+        (poster ? '<img src="' + poster + '" alt="" loading="lazy" />' : "") +
+        PLAY_ICON +
+        "</button></div>";
+    } else if (kind === "file" && isSiteVideoFile(src)) {
+      player =
+        '<div class="media-player ' +
+        aspect +
+        '" data-kind="file">' +
+        '<video controls playsinline preload="metadata"' +
+        (v.poster ? ' poster="' + poster + '"' : "") +
+        ' src="' +
+        attr(src) +
+        '" title="' +
+        attr(title) +
+        '"></video></div>';
+    } else {
+      return "";
+    }
+
+    return (
+      '<figure class="media-video" data-media-player>' +
+      player +
+      "<figcaption><strong>" +
+      esc(title) +
+      "</strong> " +
+      esc(v.blurb || "") +
+      "</figcaption></figure>"
+    );
+  }
+
+  function restoreHostPoster(host) {
+    if (!host) return;
+    var title = host.getAttribute("data-title") || "Video";
+    var poster = host.getAttribute("data-poster") || "";
+    var posterImg = poster
+      ? '<img src="' + attr(poster) + '" alt="" loading="lazy" />'
+      : "";
+    host.innerHTML =
+      '<button type="button" class="media-play" aria-label="Play ' +
+      attr(title) +
+      '">' +
+      posterImg +
+      PLAY_ICON +
+      "</button>";
+  }
+
+  function stopOtherMediaPlayers(except) {
+    document.querySelectorAll("[data-media-player]").forEach(function (fig) {
+      if (fig === except) return;
+      var host = fig.querySelector(".media-player");
+      var video = fig.querySelector("video");
+      if (video) {
+        video.pause();
+      }
+      if (host && host.querySelector("iframe")) {
+        restoreHostPoster(host);
+      }
+    });
+  }
+
+  function activateEmbed(host) {
+    var kind = host.getAttribute("data-kind");
+    var id = host.getAttribute("data-id");
+    var title = host.getAttribute("data-title") || "Video";
+    if (!id) return;
+    var src =
+      kind === "vimeo"
+        ? "https://player.vimeo.com/video/" +
+          encodeURIComponent(id) +
+          "?autoplay=1"
+        : "https://www.youtube-nocookie.com/embed/" +
+          encodeURIComponent(id) +
+          "?autoplay=1&rel=0";
+    host.innerHTML =
+      '<iframe src="' +
+      attr(src) +
+      '" title="' +
+      attr(title) +
+      '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>';
+  }
+
+  function bindMediaPlayers() {
+    var section = document.getElementById("media");
+    if (!section) return;
+    section.addEventListener("click", function (e) {
+      var btn = e.target.closest && e.target.closest(".media-play");
+      if (!btn) return;
+      var fig = btn.closest("[data-media-player]");
+      var host = btn.closest(".media-player");
+      if (!fig || !host) return;
+      e.preventDefault();
+      stopOtherMediaPlayers(fig);
+      if (window.DankAudio && window.DankAudio.pauseBg) window.DankAudio.pauseBg();
+      activateEmbed(host);
+    });
+    section.querySelectorAll("[data-media-player] video").forEach(function (video) {
+      video.addEventListener("play", function () {
+        stopOtherMediaPlayers(video.closest("[data-media-player]"));
+        if (window.DankAudio && window.DankAudio.pauseBg) window.DankAudio.pauseBg();
+      });
+    });
+  }
+
   function renderMedia() {
     var m = data.media || {};
     var photos = m.photos || [];
-    var videos = m.videos || [];
+    var videos = (m.videos || []).slice(0, 3);
     var grid = photos
       .map(function (p) {
         return (
@@ -253,24 +402,10 @@
       })
       .join("");
     var vids = videos
-      .map(function (v) {
-        if (!v.src) return "";
-        return (
-          '<figure class="media-video">' +
-          '<video controls preload="metadata" playsinline src="' +
-          attr(v.src) +
-          '" title="' +
-          attr(v.title || "Video") +
-          '"></video>' +
-          "<figcaption><strong>" +
-          esc(v.title || "") +
-          "</strong> " +
-          esc(v.blurb || "") +
-          "</figcaption>" +
-          "</figure>"
-        );
-      })
+      .map(renderVideoFigure)
+      .filter(Boolean)
       .join("");
+    if (vids) vids = '<div class="media-videos">' + vids + "</div>";
     var inner =
       (m.blurb ? '<p class="lead">' + esc(m.blurb) + "</p>" : "") +
       (grid ? '<div class="media-grid">' + grid + "</div>" : "") +
@@ -492,6 +627,29 @@
     document.head.appendChild(script);
   }
 
+  function replaceTourSection() {
+    var el = document.getElementById("tour");
+    if (!el) return;
+    var tmp = document.createElement("div");
+    tmp.innerHTML = renderTour();
+    var next = tmp.firstElementChild;
+    if (!next) return;
+    el.innerHTML = next.innerHTML;
+    if (window.Scramble) window.Scramble.autoInit(el);
+    injectEventSchema();
+  }
+
+  function applyLiveTourFeed() {
+    var loader = window.DANK_STREET_TOUR_FEED;
+    if (!loader || typeof loader.loadTourFeed !== "function") return;
+    loader.loadTourFeed(data.tourFeedUrl).then(function (feed) {
+      if (!feed || !feed.tour || !feed.tour.length) return;
+      data.tour = feed.tour;
+      data.tourPast = feed.tourPast || [];
+      replaceTourSection();
+    });
+  }
+
   function normalizeId(raw) {
     var h = String(raw || "home")
       .replace(/^#/, "")
@@ -545,8 +703,10 @@
 
     if (window.Scramble) window.Scramble.autoInit(root);
     bindBookingForm();
+    bindMediaPlayers();
     injectEventSchema();
     observeSections();
+    applyLiveTourFeed();
 
     var initial = normalizeId(location.hash);
     if (initial !== "home") {

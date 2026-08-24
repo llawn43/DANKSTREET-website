@@ -149,5 +149,11 @@
     enable: enable,
     disable: disable,
     next: nextTrack,
+    pauseBg: function () {
+      if (bg) bg.pause();
+    },
+    resumeBgIfEnabled: function () {
+      if (enabled) playBg();
+    },
   };
 })();

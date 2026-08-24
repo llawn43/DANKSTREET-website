@@ -1,12 +1,13 @@
 # DANK STREET — assets
 
 Populated from:
-- [`../content.js`](../content.js) `tour[]` / `tourPast[]` — **canonical tour list for the live site**
+- **Google Sheet** — **canonical live tour list**. Setup and columns: [`../docs/TOUR-SHEET.md`](../docs/TOUR-SHEET.md). `content.js` `tourFeedUrl` points at the CSV export.
+- [`../content.js`](../content.js) `tour[]` / `tourPast[]` — **fallback** if the Sheet is empty or unreachable
 - `0_Input/ArtistMarketing/DANK STREET/DANK STREET_Tour_Info.xlsx` — media-kit export only; keep in sync, do not treat as what the site serves
 - https://linktr.ee/dankstreetmusic (socials + ticket links)
 - Spotify / iTunes (release covers + Sound toggle 30s previews)
 - **`DANK MEDIA KIT 2026/LIVE PHOTOS`** — sole source for hero + contact photos going forward
-- `DANK MEDIA KIT 2026/` — logos, EPK, VIDEO (posters)
+- `DANK MEDIA KIT 2026/` — logos, EPK, VIDEO (posters; optional YouTube uploads / transcoded `assets/video/` copies — see below)
 
 Photo rebuild script: `../scripts/build_hero_from_live_photos.py`  
 Pipeline notes: `../docs/PHOTO-PIPELINE.md`
@@ -20,7 +21,6 @@ Pipeline notes: `../docs/PHOTO-PIPELINE.md`
 | `icon-logo-rim.png` | Solid silhouette for extrusion edges |
 | `favicon.png` | Tab icon — white DS monogram on brand-blue (`#3d6bff`) rounded tile, 48×48 |
 | `apple-touch-icon.png` | iOS home-screen icon, 180×180, same treatment |
-| `calendar.svg` | Tour “Add to calendar” mark (stroke icon; live button uses the inline copy in `js/router.js`) |
 | `ds-mark.png` | Optional DS symbol mark (source for the favicon monogram) |
 | `og-cover.jpg` | Social share preview (1200×630 from press shot) |
 | `epk.jpg` | Contact “Download EPK” (`Dank Street EPK (2).png`, compressed) |
@@ -28,6 +28,14 @@ Pipeline notes: `../docs/PHOTO-PIPELINE.md`
 | `photos/live-*.jpg` | Hero wash + contact headshot from LIVE PHOTOS (long edge ~2048 / headshot ~1200, q78) |
 | `photos/poster-01.jpg` … `poster-04.jpg` | Stills from Barbary media-kit video (Media gallery) |
 | `social/*.svg` | Socials section brand marks (Simple Icons, 24×24 single-path; includes Beatport) |
+
+## Video (`video/`)
+
+| File | Used for |
+|------|----------|
+| *(none yet)* | Media players. Prefer **YouTube** URLs in `content.js` `media.videos[]`. Site files only if transcoded to ~5–20 MB H.264 720p. |
+
+Setup: [`video/README.md`](video/README.md). Cap 1–3 clips. Never commit kit masters (`AVI_2687.MP4`, long `.mov`s).
 
 ## Audio (`audio/`)
 
@@ -46,10 +54,10 @@ Originals stay in `0_Input/ArtistMarketing/DANK STREET/`.
 
 ## Refreshing content
 
-1. Edit tour dates in `../content.js` `tour[]` / `tourPast[]` first (that is what the live site serves). Then refresh the Excel export so the media kit matches. Optional `startTime` / `endTime` (`HH:MM`) go on the `content.js` row.
+1. Edit tour dates in the Google Sheet ([`../docs/TOUR-SHEET.md`](../docs/TOUR-SHEET.md)). Preferred import is [`../tour-workbook.xlsx`](../tour-workbook.xlsx) (`python scripts/build_tour_workbook.py`). [`../tour-template.csv`](../tour-template.csv) is the no-validation backup. Keep `../content.js` `tour[]` / `tourPast[]` as fallback.
 2. New releases: add a Spotify album ID + cover under `covers/`, then add a `tracks[]` entry; refresh `audio/previews/` + `audio.playlist` if a 30s preview exists.
 3. New live photos: drop into `LIVE PHOTOS`, update `scripts/build_hero_from_live_photos.py`, re-run it (exports ~2048px long-edge).
-4. Re-extract posters with ffmpeg from the media kit when needed.
+4. Re-extract posters with ffmpeg from the media kit when needed. New videos: YouTube URL in `media.videos[]`, or a transcoded file under `video/` ([`video/README.md`](video/README.md)).
 5. New social platform: drop a single-path SVG in `img/social/` and add an `icon`
    path to that `socials[]` entry. The mark is painted via CSS `mask`, so its own
    fill colour is ignored — it always inherits the pill's text colour.
