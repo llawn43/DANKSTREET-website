@@ -39,6 +39,7 @@ window.DANK_STREET = {
   /* --- Audio (30s release previews; Sound toggle playlist) ------------ */
   audio: {
     playlist: [
+      { src: "assets/audio/previews/murda.mp3", label: "MURDA" },
       { src: "assets/audio/previews/en-la-calle.mp3", label: "EN LA CALLE" },
       { src: "assets/audio/previews/ride-out.mp3", label: "RIDE OUT" },
       { src: "assets/audio/previews/get-down.mp3", label: "GET DOWN" },
@@ -51,6 +52,18 @@ window.DANK_STREET = {
 
   /* --- Music / discography ------------------------------------------- */
   tracks: [
+    {
+      title: "MURDA",
+      year: "2026",
+      cover: "assets/img/covers/murda.jpg",
+      links: [
+        { label: "Spotify", url: "https://open.spotify.com/artist/0NLNgYQ7nC55xyR1yK0ELY" },
+        { label: "SoundCloud", url: "https://soundcloud.com/dankstreet" },
+        { label: "Apple Music", url: "https://music.apple.com/us/album/murda-single/6810958549" },
+        { label: "Beatport", url: "https://www.beatport.com/artist/dank-street/1310487" },
+      ],
+      embed: "https://embed.music.apple.com/us/album/murda-single/6810958549",
+    },
     {
       title: "EN LA CALLE EP",
       year: "2026",

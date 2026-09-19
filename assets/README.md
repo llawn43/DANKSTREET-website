@@ -24,7 +24,7 @@ Pipeline notes: `../docs/PHOTO-PIPELINE.md`
 | `ds-mark.png` | Optional DS symbol mark (source for the favicon monogram) |
 | `og-cover.jpg` | Social share preview (1200×630 from press shot) |
 | `epk.jpg` | Contact “Download EPK” (`Dank Street EPK (2).png`, compressed) |
-| `covers/*.jpg` | Music section release art (800×800) |
+| `covers/*.jpg` | Music section release art (800×800), including `murda.jpg` (Sep 2026) |
 | `photos/live-*.jpg` | Hero wash + contact headshot from LIVE PHOTOS (long edge ~2048 / headshot ~1200, q78) |
 | `photos/poster-01.jpg` … `poster-04.jpg` | Stills from Barbary media-kit video (Media gallery) |
 | `social/*.svg` | Socials section brand marks (Simple Icons, 24×24 single-path; includes Beatport) |
