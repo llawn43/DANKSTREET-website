@@ -57,12 +57,12 @@ window.DANK_STREET = {
       year: "2026",
       cover: "assets/img/covers/murda.jpg",
       links: [
-        { label: "Spotify", url: "https://open.spotify.com/artist/0NLNgYQ7nC55xyR1yK0ELY" },
+        { label: "Spotify", url: "https://open.spotify.com/track/1OiopKC3iAHqeHOAW6jMwI" },
         { label: "SoundCloud", url: "https://soundcloud.com/dankstreet" },
         { label: "Apple Music", url: "https://music.apple.com/us/album/murda-single/6810958549" },
         { label: "Beatport", url: "https://www.beatport.com/artist/dank-street/1310487" },
       ],
-      embed: "https://embed.music.apple.com/us/album/murda-single/6810958549",
+      embed: "https://open.spotify.com/embed/track/1OiopKC3iAHqeHOAW6jMwI",
     },
     {
       title: "EN LA CALLE EP",
