@@ -92,6 +92,18 @@ SEED = [
         "Haus on Hudson — Sunset Boat Party",
         "https://linkstub.com/UwncJlcoIU?ref=SCHFH",
     ),
+    (
+        date(2026, 11, 6),
+        "Philadelphia, PA",
+        "NOTO — Valentino Khan / Sound Selectas direct support",
+        "https://flite.city/e/valentino-khan-noto-philadelphia?p=JOWZ",
+    ),
+    (
+        date(2026, 11, 7),
+        "Philadelphia, PA",
+        "Otherworld — Gentlemens Club / direct support",
+        "https://otherworldphila.com/gentlemensclub",
+    ),
 ]
 
 TOUR_HEADERS = [

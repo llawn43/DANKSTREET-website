@@ -39,6 +39,7 @@ window.DANK_STREET = {
   /* --- Audio (30s release previews; Sound toggle playlist) ------------ */
   audio: {
     playlist: [
+      { src: "assets/audio/previews/pill-popper.mp3", label: "PILL POPPER" },
       { src: "assets/audio/previews/murda.mp3", label: "MURDA" },
       { src: "assets/audio/previews/en-la-calle.mp3", label: "EN LA CALLE" },
       { src: "assets/audio/previews/ride-out.mp3", label: "RIDE OUT" },
@@ -52,6 +53,18 @@ window.DANK_STREET = {
 
   /* --- Music / discography ------------------------------------------- */
   tracks: [
+    {
+      title: "PILL POPPER EP",
+      year: "2026",
+      cover: "assets/img/covers/pill-popper.jpg",
+      links: [
+        { label: "Spotify", url: "https://open.spotify.com/album/7xboDUkYsDEeE294rTUOiX" },
+        { label: "SoundCloud", url: "https://soundcloud.com/dankstreet/sets/sippin-pill-popper" },
+        { label: "Apple Music", url: "https://music.apple.com/us/album/pill-popper-sippin-single/6826517669" },
+        { label: "Beatport", url: "https://www.beatport.com/artist/dank-street/1310487" },
+      ],
+      embed: "https://open.spotify.com/embed/album/7xboDUkYsDEeE294rTUOiX",
+    },
     {
       title: "MURDA",
       year: "2026",
@@ -187,6 +200,20 @@ window.DANK_STREET = {
       city: "New York, NY",
       venue: "Haus on Hudson — Sunset Boat Party",
       tickets: "https://linkstub.com/UwncJlcoIU?ref=SCHFH",
+    },
+    {
+      date: "NOV 06",
+      isoDate: "2026-11-06",
+      city: "Philadelphia, PA",
+      venue: "NOTO — Valentino Khan / Sound Selectas direct support",
+      tickets: "https://flite.city/e/valentino-khan-noto-philadelphia?p=JOWZ",
+    },
+    {
+      date: "NOV 07",
+      isoDate: "2026-11-07",
+      city: "Philadelphia, PA",
+      venue: "Otherworld — Gentlemens Club / direct support",
+      tickets: "https://otherworldphila.com/gentlemensclub",
     },
   ],
 
