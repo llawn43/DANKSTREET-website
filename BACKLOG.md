@@ -60,9 +60,6 @@ Site review pass → walk every section → add anything new before closing
 | [DS-011](#ds-011--tour-sheet-has-no-dates-after-2026-11-07) | Blocked | P1 | Cursor | Tour sheet has no dates after 2026-11-07 | Artist + Site Dev | 2026-12-18 | Next artist post | Add a row only from a Dank Street post, Linktree, flyer, or file they handed over. See below. |
 | [DS-012](#ds-012--photo-pipeline-is-luke-local) | In progress | P1 | Cursor | Photo pipeline reads Luke's local LIVE PHOTOS path; artist cannot drop files | Luke (share) + Site Dev | 2026-12-18 | 2026-12-25 | Share LIVE PHOTOS with the artist. Rebuild from that folder. See below. |
 | [DS-013](#ds-013--github-main-is-unprotected) | Open | P1 | Cursor | `main` is unprotected; direct pushes to the live branch are allowed | Luke | 2026-12-18 | 2026-12-19 | Protect `main`: require a pull request, block force pushes, block deletion. See below. |
-| [DS-014](#ds-014--media-photo-renderer-has-no-image-type-guard) | In progress | P1 | Cursor | `media.photos[]` and hero paths are not checked for video extensions | Site Dev | 2026-12-18 | 2026-12-19 | Skip `.mp4`, `.mov`, `.webm`, `.m4v` in photo slots. Videos stay in `media.videos[]`. See below. |
-| [DS-015](#ds-015--past-shows-still-show-tickets) | In progress | P1 | Cursor | Past shows still show Tickets when a URL exists | Site Dev | 2026-12-18 | 2026-12-19 | Past rows show N/A or hide Tickets. Upcoming rows keep Tickets. See below. |
-| [DS-016](#ds-016--video-stills-in-the-media-gallery) | In progress | P1 | Cursor | Media gallery included JPEG frames extracted from kit video | Site Dev | 2026-12-18 | 2026-12-19 | Remove `poster-01.jpg` through `poster-04.jpg` from `media.photos[]` and delete the files. See below. |
 | [DS-017](#ds-017--workbook-builder-writes-a-debug-log) | In progress | P2 | Cursor | `build_tour_workbook.py` writes `debug-5301e9.log` into the media-kit folder | Site Dev | 2026-12-18 | Next review | Remove the debug logger. See below. |
 | [DS-018](#ds-018--duplicate-tour-workbook) | In progress | P2 | Cursor | `DANKSTREET-tour-workbook.xlsx` duplicates `tour-workbook.xlsx` | Site Dev | 2026-12-18 | Next review | Keep `tour-workbook.xlsx`. Delete the undocumented copy. See below. |
 | [DS-019](#ds-019--unused-launch-leftovers) | In progress | P2 | Cursor | `assets/promo-frames/` and historical launch-plan files are unused by the live site | Site Dev | 2026-12-18 | Next review | Remove promo frames. Move launch-plan files out of the public repo. See below. |
@@ -80,8 +77,6 @@ Site review pass → walk every section → add anything new before closing
 | [DS-031](#ds-031--unused-mediaheading-and-resumebgifenabled) | In progress | P2 | Cursor | `media.heading` is never read; `resumeBgIfEnabled` has no callers | Site Dev | 2026-12-18 | Next review | Remove the unused field and helper. See below. |
 | [DS-032](#ds-032--pray-for-em-has-no-sound-preview) | Open | P2 | Cursor | Pray For 'Em is on the Music page and omitted from the Sound playlist | Artist | 2026-12-18 | Next review | Add a preview only if a public 30s clip exists. See below. |
 | [DS-033](#ds-033--linktree-has-no-tour-dates) | Open | P2 | Cursor | Linktree lists releases and booking, with no tour rows | Artist | 2026-12-18 | Next review | Update the bio link the artist already uses after a new date is confirmed. See below. |
-| [DS-034](#ds-034--recheck-390px-after-photo-changes) | In progress | P2 | Cursor | Photo gallery height changed after the video stills were removed | Site Dev | 2026-12-18 | Next review | Re-check nav, booking control, and Media at 390px. See below. |
-| [DS-035](#ds-035--github-pages-cache-keeps-old-media-scripts) | In progress | P0 | Cursor | Live Media can keep showing removed photos for 10 minutes after a deploy | Site Dev | 2026-12-19 | 2026-12-19 | Bump `?v=` on local CSS and JS in `index.html` whenever `content.js` or those scripts change. Skip `poster-01.jpg` through `poster-04.jpg` in photo slots. See below. |
 
 ---
 
@@ -301,7 +296,7 @@ After a new date is confirmed, update the bio link the artist already uses. Dank
 
 **Origin:** Cursor.
 
-After Media photo changes, re-check nav, the booking control, and gallery height at 390px. Local 390px check on 2026-12-18: Media shows four live stills, nav pills wrap, Contact headshot and booking form remain reachable. Recheck the live site after deploy.
+After Media photo changes, re-check nav, the booking control, and gallery height at 390px. Live 390px check on 2026-12-19: Media shows four live stills, nav pills wrap, Contact booking form remains reachable.
 
 ### DS-035 — GitHub Pages cache keeps old Media scripts
 
@@ -322,6 +317,11 @@ GitHub Pages sends `Cache-Control: max-age=600`. `index.html` loaded `content.js
 | [DS-001](#ds-001--favicon--tab-logo) | Done | P1 | Site Dev | Tab favicon reads as empty on dark Chrome tabs | Site Dev | 2026-08-13 | 2026-08-13 | White DS on `#3d6bff` tile; `favicon.png` + `apple-touch-icon.png`. |
 | [DS-004](#ds-004--elements-festival-ticket-label) | Done | P1 | Site Dev | Elements Festival / Solar Sounds — Vibe Village Stage shows “Soon” | Site Dev | 2026-08-13 | 2026-08-13 | Past empty tickets render N/A; upcoming still Soon. |
 | [DS-003](#ds-003--remove-media-description) | Done | P1 | Site Dev | Media section shows “Live stills and set frames from the 2026 media kit.” | Site Dev | 2026-08-13 | 2026-08-13 | Cleared `media.blurb` in `content.js`. |
+| [DS-014](#ds-014--media-photo-renderer-has-no-image-type-guard) | Done | P1 | Cursor | `media.photos[]` and hero paths are not checked for video extensions | Site Dev | 2026-12-18 | 2026-12-19 | Skip `.mp4`, `.mov`, `.webm`, `.m4v` in photo slots. Videos stay in `media.videos[]`. |
+| [DS-015](#ds-015--past-shows-still-show-tickets) | Done | P1 | Cursor | Past shows still show Tickets when a URL exists | Site Dev | 2026-12-18 | 2026-12-19 | Past rows show N/A or hide Tickets. Upcoming rows keep Tickets. |
+| [DS-016](#ds-016--video-stills-in-the-media-gallery) | Done | P1 | Cursor | Media gallery included JPEG frames extracted from kit video | Site Dev | 2026-12-18 | 2026-12-19 | Removed `poster-01.jpg` through `poster-04.jpg` from `media.photos[]` and deleted the files. Live Media shows four live photos. |
+| [DS-034](#ds-034--recheck-390px-after-photo-changes) | Done | P2 | Cursor | Photo gallery height changed after the video stills were removed | Site Dev | 2026-12-18 | 2026-12-19 | Live 390px check: Media shows four live stills, nav pills wrap, Contact booking form remains reachable. |
+| [DS-035](#ds-035--github-pages-cache-keeps-old-media-scripts) | Done | P0 | Cursor | Live Media can keep showing removed photos for 10 minutes after a deploy | Site Dev | 2026-12-19 | 2026-12-19 | Bump `?v=` on local CSS and JS in `index.html` whenever `content.js` or those scripts change. Skip `poster-01.jpg` through `poster-04.jpg` in photo slots. |
 
 ---
 
