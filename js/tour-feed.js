@@ -36,10 +36,6 @@
     url: "tickets",
     ticketurl: "tickets",
     ticketlink: "tickets",
-    starttime: "startTime",
-    start: "startTime",
-    endtime: "endTime",
-    end: "endTime",
     ticketslabel: "ticketsLabel",
     label: "ticketsLabel",
   };
@@ -143,8 +139,6 @@
     var cityIdx = headers.indexOf("city");
     var venueIdx = headers.indexOf("venue");
     var ticketsIdx = headers.indexOf("tickets");
-    var startIdx = headers.indexOf("startTime");
-    var endIdx = headers.indexOf("endTime");
     var labelIdx = headers.indexOf("ticketsLabel");
 
     var out = [];
@@ -163,12 +157,6 @@
         venue: venueIdx >= 0 ? String(cells[venueIdx] || "").trim() : "",
         tickets: ticketsIdx >= 0 ? httpUrl(cells[ticketsIdx]) : "",
       };
-      if (startIdx >= 0 && String(cells[startIdx] || "").trim()) {
-        row.startTime = String(cells[startIdx]).trim();
-      }
-      if (endIdx >= 0 && String(cells[endIdx] || "").trim()) {
-        row.endTime = String(cells[endIdx]).trim();
-      }
       if (labelIdx >= 0 && String(cells[labelIdx] || "").trim()) {
         row.ticketsLabel = String(cells[labelIdx]).trim();
       }

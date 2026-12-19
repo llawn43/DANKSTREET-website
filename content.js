@@ -230,29 +230,24 @@ window.DANK_STREET = {
   ],
 
   /* --- Media / press gallery -----------------------------------------
-     photos[]: stills (LIVE PHOTOS + Barbary posters).
+     photos[]: live stills from LIVE PHOTOS only. Do not add video frames.
      videos[]: max 3. Prefer YouTube (adaptive). Kit files only as
      transcoded assets/video/*.mp4 (720p H.264, ~5–20 MB) — never raw masters.
      {
        title, blurb,
        kind: "youtube" | "file" | "vimeo",
        src: "https://www.youtube.com/watch?v=…" or "assets/video/name.mp4",
-       poster: "assets/img/photos/poster-01.jpg",  // optional
+       poster: "assets/img/photos/live-02-otherworld.jpg",  // optional
        aspect: "16:9" | "9:16"
      }
      Empty until the Artist names clips or supplies YouTube URLs (DS-005). */
   media: {
-    heading: "Media",
     blurb: "",
     photos: [
       { src: "assets/img/photos/live-02-otherworld.jpg", alt: "DANK STREET at Otherworld" },
       { src: "assets/img/photos/live-09-barbary-wide.jpg", alt: "DANK STREET at The Barbary" },
       { src: "assets/img/photos/live-06-otherworld-2.jpg", alt: "DANK STREET live set" },
       { src: "assets/img/photos/live-05-press.jpg", alt: "DANK STREET press shot" },
-      { src: "assets/img/photos/poster-01.jpg", alt: "Barbary set frame" },
-      { src: "assets/img/photos/poster-02.jpg", alt: "Live set frame" },
-      { src: "assets/img/photos/poster-03.jpg", alt: "Stage frame" },
-      { src: "assets/img/photos/poster-04.jpg", alt: "Crowd frame" },
     ],
     videos: [],
   },

@@ -24,8 +24,8 @@ Double-click `start-review.command`, or `python3 -m http.server 8080`.
 |---------|----------|
 | **Home** | Wordmark, 3D emblem, photo wash, Music / Tour / Book CTAs, Sound toggle |
 | **Music** | Releases, embeds, Spotify / Apple / SoundCloud / Beatport links |
-| **Tour** | Upcoming dates + ticket links; past shows under Recent (N/A if no tickets). Live dates come from the Google Sheet ([docs/TOUR-SHEET.md](docs/TOUR-SHEET.md)); `content.js` is fallback until the Sheet is public. |
-| **Media** | Photo gallery (kit videos pending Artist pick — DS-005) |
+| **Tour** | Upcoming dates + ticket links; past shows under Recent (N/A, no Tickets button). Live dates come from the Google Sheet ([docs/TOUR-SHEET.md](docs/TOUR-SHEET.md)); `content.js` is fallback if the Sheet is unreachable. |
+| **Media** | Live photo gallery only. Video file paths in `media.photos[]` are skipped. Kit videos pending Artist pick (DS-005). |
 | **Socials** | Instagram, Linktree, Spotify, SoundCloud, Apple Music, Beatport |
 | **Merch** | Feature.fm waitlist CTA |
 | **Contact** | About/bio, headshot, mailto, EPK download, booking form |

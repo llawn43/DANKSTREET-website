@@ -26,7 +26,7 @@ Save as a kebab-case name here (`barbary.mp4`). Then in `content.js`:
   blurb: "Sound Selectas, 2026",
   kind: "file",
   src: "assets/video/barbary.mp4",
-  poster: "assets/img/photos/poster-01.jpg",
+  poster: "assets/img/photos/live-09-barbary-wide.jpg",
   aspect: "16:9",
 }
 ```

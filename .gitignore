@@ -1,0 +1,23 @@
+# OS junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Python
+__pycache__/
+*.pyc
+
+# Local debug logs
+*.log
+debug-*.log
+
+# Raw video masters stay out of the site repo
+*.mov
+*.MOV
+assets/video/*.mp4
+assets/video/*.MP4
+assets/video/*.webm
+assets/video/*.m4v
+
+# Local DNS notes, not part of the public site
+docs/godaddy-dns-guide/

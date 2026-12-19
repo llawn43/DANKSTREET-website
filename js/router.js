@@ -31,6 +31,13 @@
   function isRealUrl(u) {
     return u && u !== "#";
   }
+  function isVideoPath(src) {
+    return /\.(mp4|mov|webm|m4v)(\?|#|$)/i.test(String(src || "").trim());
+  }
+  function isPhotoPath(src) {
+    var s = String(src || "").trim();
+    return !!s && !isVideoPath(s);
+  }
 
   function todayIso() {
     var d = new Date();
@@ -75,11 +82,12 @@
     return dates
       .map(function (d) {
         var emptyLabel = d.ticketsLabel || (isPast ? "N/A" : "Soon");
-        var cta = isRealUrl(d.tickets)
-          ? '<a class="btn sm primary" href="' +
-            attr(d.tickets) +
-            '" target="_blank" rel="noopener">Tickets</a>'
-          : '<span class="release-meta">' + esc(emptyLabel) + "</span>";
+        var cta =
+          !isPast && isRealUrl(d.tickets)
+            ? '<a class="btn sm primary" href="' +
+              attr(d.tickets) +
+              '" target="_blank" rel="noopener">Tickets</a>'
+            : '<span class="release-meta">' + esc(emptyLabel) + "</span>";
         return (
           '<div class="tour-row">' +
           '<div class="tour-date">' +
@@ -384,7 +392,9 @@
 
   function renderMedia() {
     var m = data.media || {};
-    var photos = m.photos || [];
+    var photos = (m.photos || []).filter(function (p) {
+      return p && isPhotoPath(p.src);
+    });
     var videos = (m.videos || []).slice(0, 3);
     var grid = photos
       .map(function (p) {
@@ -481,7 +491,7 @@
         );
       })
       .join("");
-    var shot = data.headshot
+    var shot = isPhotoPath(data.headshot)
       ? '<img class="contact-shot" src="' +
         attr(data.headshot) +
         '" alt="DANK STREET" loading="lazy" width="440" height="440" />'

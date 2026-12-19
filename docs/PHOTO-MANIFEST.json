@@ -1,0 +1,26 @@
+{
+  "sourceDefault": "C:\\Users\\lukel\\OneDrive\\Documents\\Automation\\0_Input\\ArtistMarketing\\DANK STREET\\DANK MEDIA KIT 2026\\LIVE PHOTOS",
+  "minBytes": 20000,
+  "allowedExtensions": [".jpg", ".jpeg", ".png", ".heic", ".heif"],
+  "rejectedExtensions": [".mp4", ".mov", ".webm", ".m4v", ".avi"],
+  "headshot": {
+    "source": "DANK HEADSHOT copy 2.JPG",
+    "dest": "live-01-headshot.jpg"
+  },
+  "hero": [
+    { "source": "149A9778.jpg", "dest": "live-02-otherworld.jpg" },
+    { "source": "149A9868 copy.jpg", "dest": "live-06-otherworld-2.jpg" },
+    { "source": "DANK STREET @ OTHERWORLD-37.jpg", "dest": "live-05-press.jpg" },
+    { "source": "DANK STREET @ OTHERWORLD-45.jpg", "dest": "live-03-barbary.jpg" },
+    { "source": "DANK STREET @ OTHERWORLD-20.jpg", "dest": "live-08-otherworld-20.jpg" },
+    { "source": "BARBARY.jpg", "dest": "live-09-barbary-wide.jpg" },
+    { "source": "DANK HEADSHOT copy 2.JPG", "dest": "live-01-headshot.jpg" },
+    { "source": "DANK STREET.jpg", "dest": "live-10-dank-street-portrait.jpg" }
+  ],
+  "gallery": [
+    { "dest": "live-02-otherworld.jpg", "alt": "DANK STREET at Otherworld" },
+    { "dest": "live-09-barbary-wide.jpg", "alt": "DANK STREET at The Barbary" },
+    { "dest": "live-06-otherworld-2.jpg", "alt": "DANK STREET live set" },
+    { "dest": "live-05-press.jpg", "alt": "DANK STREET press shot" }
+  ]
+}
