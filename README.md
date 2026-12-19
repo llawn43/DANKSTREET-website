@@ -48,7 +48,7 @@ dank-street-site/
 
 ## Editing content
 
-Music, copy, and media come from **`content.js`** (`window.DANK_STREET`). Tour dates on the live page come from the Google Sheet.
+Music, copy, and media come from **`content.js`** (`window.DANK_STREET`). Tour dates on the live page come from the Google Sheet. After editing `content.js` or a local script, bump the `?v=` query in `index.html` so browsers skip the 10-minute GitHub Pages cache.
 
 - **Identity**: `name`, `tagline`, `bio`, `billing`
 - **Music**: `tracks[]` (title, year, `cover`, `links[]`, optional `embed` iframe)

@@ -81,6 +81,7 @@ Site review pass → walk every section → add anything new before closing
 | [DS-032](#ds-032--pray-for-em-has-no-sound-preview) | Open | P2 | Cursor | Pray For 'Em is on the Music page and omitted from the Sound playlist | Artist | 2026-12-18 | Next review | Add a preview only if a public 30s clip exists. See below. |
 | [DS-033](#ds-033--linktree-has-no-tour-dates) | Open | P2 | Cursor | Linktree lists releases and booking, with no tour rows | Artist | 2026-12-18 | Next review | Update the bio link the artist already uses after a new date is confirmed. See below. |
 | [DS-034](#ds-034--recheck-390px-after-photo-changes) | In progress | P2 | Cursor | Photo gallery height changed after the video stills were removed | Site Dev | 2026-12-18 | Next review | Re-check nav, booking control, and Media at 390px. See below. |
+| [DS-035](#ds-035--github-pages-cache-keeps-old-media-scripts) | In progress | P0 | Cursor | Live Media can keep showing removed photos for 10 minutes after a deploy | Site Dev | 2026-12-19 | 2026-12-19 | Bump `?v=` on local CSS and JS in `index.html` whenever `content.js` or those scripts change. Skip `poster-01.jpg` through `poster-04.jpg` in photo slots. See below. |
 
 ---
 
@@ -302,6 +303,12 @@ After a new date is confirmed, update the bio link the artist already uses. Dank
 
 After Media photo changes, re-check nav, the booking control, and gallery height at 390px. Local 390px check on 2026-12-18: Media shows four live stills, nav pills wrap, Contact headshot and booking form remain reachable. Recheck the live site after deploy.
 
+### DS-035 — GitHub Pages cache keeps old Media scripts
+
+**Origin:** Cursor.
+
+GitHub Pages sends `Cache-Control: max-age=600`. `index.html` loaded `content.js` and the local scripts with no version query, so a browser could keep the old eight-photo gallery after the four video stills were removed. Bump `?v=` on those tags whenever `content.js` or a local script changes. Photo slots also skip `poster-01.jpg` through `poster-04.jpg`.
+
 ---
 
 ## Done / won't do
@@ -320,4 +327,4 @@ After Media photo changes, re-check nav, the booking control, and gallery height
 
 ## ID counter
 
-**Next ID to assign:** `DS-035`
+**Next ID to assign:** `DS-036`

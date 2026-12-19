@@ -10,7 +10,11 @@
   var data = window.DANK_STREET || {};
   function isPhotoPath(src) {
     var s = String(src || "").trim();
-    return !!s && !/\.(mp4|mov|webm|m4v)(\?|#|$)/i.test(s);
+    return (
+      !!s &&
+      !/\.(mp4|mov|webm|m4v)(\?|#|$)/i.test(s) &&
+      !/(^|\/)poster-\d+\.jpe?g(\?|#|$)/i.test(s)
+    );
   }
   var photos = (data.heroPhotos || []).filter(isPhotoPath);
   var bg = document.getElementById("heroBg");

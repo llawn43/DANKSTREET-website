@@ -34,9 +34,12 @@
   function isVideoPath(src) {
     return /\.(mp4|mov|webm|m4v)(\?|#|$)/i.test(String(src || "").trim());
   }
+  function isVideoStillPath(src) {
+    return /(^|\/)poster-\d+\.jpe?g(\?|#|$)/i.test(String(src || "").trim());
+  }
   function isPhotoPath(src) {
     var s = String(src || "").trim();
-    return !!s && !isVideoPath(s);
+    return !!s && !isVideoPath(s) && !isVideoStillPath(s);
   }
 
   function todayIso() {

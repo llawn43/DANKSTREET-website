@@ -146,7 +146,9 @@ git push
 ```
 
 Pages rebuilds within about a minute. There is no build step, so what you push is
-exactly what ships. Hard-refresh (Ctrl+F5) if you don't see a CSS change.
+exactly what ships. GitHub Pages caches files for 10 minutes. After a content or
+script change, bump the `?v=` query on the local CSS and JS tags in `index.html`
+so browsers fetch the new files. Hard-refresh (Ctrl+F5) if a tab is still open.
 
 ## Merch list
 
