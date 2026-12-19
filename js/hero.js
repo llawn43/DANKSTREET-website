@@ -8,7 +8,11 @@
   "use strict";
 
   var data = window.DANK_STREET || {};
-  var photos = data.heroPhotos || [];
+  function isPhotoPath(src) {
+    var s = String(src || "").trim();
+    return !!s && !/\.(mp4|mov|webm|m4v)(\?|#|$)/i.test(s);
+  }
+  var photos = (data.heroPhotos || []).filter(isPhotoPath);
   var bg = document.getElementById("heroBg");
   var logo = document.getElementById("heroLogo");
   if (!bg || !photos.length) return;

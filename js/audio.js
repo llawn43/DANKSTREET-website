@@ -152,8 +152,5 @@
     pauseBg: function () {
       if (bg) bg.pause();
     },
-    resumeBgIfEnabled: function () {
-      if (enabled) playBg();
-    },
   };
 })();

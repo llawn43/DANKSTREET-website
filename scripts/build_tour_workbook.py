@@ -8,8 +8,6 @@ No VBA. Row 1 must stay headers. Do not enable AutoFilter.
 """
 from __future__ import annotations
 
-import json
-import time
 from datetime import date
 from pathlib import Path
 
@@ -22,10 +20,6 @@ from openpyxl.worksheet.datavalidation import DataValidation
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "tour-workbook.xlsx"
-DEBUG_LOG = Path(
-    r"C:\Users\lukel\OneDrive\Documents\Automation\0_Input\ArtistMarketing"
-    r"\DANK STREET\debug-5301e9.log"
-)
 MAX_ROW = 50
 BLUE = "3D6BFF"
 HEADER_FILL = PatternFill("solid", fgColor=BLUE)
@@ -37,22 +31,6 @@ PAST_FONT = Font(name="Calibri", size=11, color="888888")
 WRAP = Alignment(wrap_text=True, vertical="center")
 UNLOCKED = Protection(locked=False)
 LOCKED = Protection(locked=True)
-
-
-def _dbg(hypothesis_id: str, location: str, message: str, data: dict, run_id: str = "pre-fix") -> None:
-    # #region agent log
-    payload = {
-        "sessionId": "5301e9",
-        "runId": run_id,
-        "hypothesisId": hypothesis_id,
-        "location": location,
-        "message": message,
-        "data": data,
-        "timestamp": int(time.time() * 1000),
-    }
-    with DEBUG_LOG.open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps(payload) + "\n")
-    # #endregion
 
 SEED = [
     (date(2026, 8, 7), "Elements Festival", "Solar Sounds — Vibe Village Stage", ""),
@@ -112,8 +90,8 @@ TOUR_HEADERS = [
     ("city", "City or festival. Required when isoDate is set."),
     ("venue", "Room / stage / billing line."),
     ("tickets", "Full http(s) URL, or blank (Soon upcoming / N/A past)."),
-    ("startTime", "Optional set start HH:MM. Default on site is 21:00."),
-    ("endTime", "Optional set end HH:MM. Default on site is 23:59."),
+    ("startTime", "Optional set start HH:MM. The site does not use this."),
+    ("endTime", "Optional set end HH:MM. The site does not use this."),
     ("ticketsLabel", "Optional override of Soon / N/A. Pick from the list or leave blank."),
     ("rowCheck", "Auto status. Site ignores this column."),
 ]
@@ -300,9 +278,9 @@ def build_tour(wb: Workbook) -> None:
         allow_blank=True,
         errorStyle="warning",
         errorTitle="startTime",
-        error="Use HH:MM (24-hour) or leave blank for the site default 21:00.",
+        error="Use HH:MM (24-hour) or leave blank. The site does not use this.",
         promptTitle="startTime",
-        prompt="Optional. HH:MM. Blank = 21:00 on the calendar download.",
+        prompt="Optional. HH:MM. The site ignores this column.",
         showErrorMessage=True,
         showInputMessage=True,
     )
@@ -313,9 +291,9 @@ def build_tour(wb: Workbook) -> None:
         allow_blank=True,
         errorStyle="warning",
         errorTitle="endTime",
-        error="Use HH:MM (24-hour) or leave blank for the site default 23:59.",
+        error="Use HH:MM (24-hour) or leave blank. The site does not use this.",
         promptTitle="endTime",
-        prompt="Optional. HH:MM. Blank = 23:59 on the calendar download.",
+        prompt="Optional. HH:MM. The site ignores this column.",
         showErrorMessage=True,
         showInputMessage=True,
     )
@@ -359,6 +337,7 @@ def build_instructions(wb: Workbook) -> None:
     lines = [
         "",
         "The website only reads the Tour tab, columns isoDate through ticketsLabel.",
+        "startTime and endTime may stay on the Sheet. The site ignores those times.",
         "rowCheck, Lists, and this tab are for editors. The live site ignores them.",
         "",
         "Do not insert a row above the Tour headers. Do not rename isoDate / city / tickets.",
@@ -390,39 +369,7 @@ def build_instructions(wb: Workbook) -> None:
     ws.row_dimensions[1].height = 24
 
 
-def _workbook_stats(wb: Workbook) -> dict:
-    tour = wb["Tour"]
-    formula_cells = 0
-    sumproduct_formulas = 0
-    comment_count = 0
-    for row in tour.iter_rows(min_row=1, max_row=MAX_ROW, max_col=9):
-        for cell in row:
-            val = cell.value
-            if isinstance(val, str) and val.startswith("="):
-                formula_cells += 1
-                if "SUMPRODUCT" in val:
-                    sumproduct_formulas += 1
-            if cell.comment:
-                comment_count += 1
-    return {
-        "maxRow": MAX_ROW,
-        "sheetNames": wb.sheetnames,
-        "formulaCells": formula_cells,
-        "sumproductFormulas": sumproduct_formulas,
-        "headerComments": comment_count,
-        "validations": len(tour.data_validations.dataValidation),
-        "cfBlocks": len(list(tour.conditional_formatting._cf_rules.keys())),
-        "definedNames": list(wb.defined_names.keys()),
-        "tourProtected": bool(tour.protection.sheet),
-        "listsProtected": bool(wb["Lists"].protection.sheet),
-        "bytes": OUT.stat().st_size if OUT.exists() else 0,
-    }
-
-
 def main() -> None:
-    # #region agent log
-    _dbg("A", "build_tour_workbook.py:main", "build start", {"maxRow": MAX_ROW}, run_id="post-fix")
-    # #endregion
     wb = Workbook()
     default = wb.active
     wb.remove(default)
@@ -430,15 +377,6 @@ def main() -> None:
     build_tour(wb)
     build_instructions(wb)
     wb.save(OUT)
-    stats = _workbook_stats(wb)
-    stats["bytes"] = OUT.stat().st_size
-    # #region agent log
-    _dbg("A", "build_tour_workbook.py:main", "formula volume", {"formulaCells": stats["formulaCells"], "maxRow": stats["maxRow"], "bytes": stats["bytes"]}, run_id="post-fix")
-    _dbg("B", "build_tour_workbook.py:main", "sumproduct formulas", {"sumproductFormulas": stats["sumproductFormulas"]}, run_id="post-fix")
-    _dbg("C", "build_tour_workbook.py:main", "sheet protection", {"tourProtected": stats["tourProtected"], "listsProtected": stats["listsProtected"]}, run_id="post-fix")
-    _dbg("D", "build_tour_workbook.py:main", "header comments", {"headerComments": stats["headerComments"]}, run_id="post-fix")
-    _dbg("E", "build_tour_workbook.py:main", "named ranges and validation", {"definedNames": stats["definedNames"], "validations": stats["validations"], "cfBlocks": stats["cfBlocks"], "sheetNames": stats["sheetNames"]}, run_id="post-fix")
-    # #endregion
     print(f"Wrote {OUT}")
 
 

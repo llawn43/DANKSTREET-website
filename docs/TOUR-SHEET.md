@@ -14,6 +14,8 @@ That file must be a **native Google Sheet** with **Share → Anyone with the lin
 
 Do **not** put emails, passwords, or private notes in this Sheet. It is public (anyone with the link can view it). Ticket URLs are fine.
 
+Proposed dates stay on the private inbox in [SHOW-INBOX.md](SHOW-INBOX.md). Copy a row onto this Tour tab only after Luke confirms it.
+
 ## Preferred file: validated workbook
 
 Use [`../tour-workbook.xlsx`](../tour-workbook.xlsx) (regenerate with `python scripts/build_tour_workbook.py`). It is macro-free so Google Sheets import keeps the rules.
@@ -89,7 +91,7 @@ Keep the header row. Do not rename columns unless you use a known alias (`showDa
 | `date` | Auto | Display label from `isoDate`. Leave the formula. |
 | `city` | Yes | City or festival name (`Philadelphia, PA`). |
 | `venue` | No | Room / stage / billing line. |
-| `tickets` | No | Full `https://` ticket URL. Blank → **Soon** (upcoming) or **N/A** (past). |
+| `tickets` | No | Full `https://` ticket URL. Blank → **Soon** (upcoming) or **N/A** (past). Past rows do not show a Tickets button even when a URL is present. |
 | `startTime` | No | Optional. The site does not use this (calendar download was removed). |
 | `endTime` | No | Optional. The site does not use this. |
 | `ticketsLabel` | No | Overrides Soon / N/A (example `Free`). Dropdown from Lists. |
